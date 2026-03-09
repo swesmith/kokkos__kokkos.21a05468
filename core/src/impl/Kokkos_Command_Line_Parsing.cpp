@@ -173,7 +173,7 @@ bool Kokkos::Impl::check_arg_int(char const* arg, char const* name, int& val) {
     Kokkos::abort(ss.str().c_str());
   }
 
-  return true;
+  return false;
 }
 
 bool Kokkos::Impl::check_arg_str(char const* arg, char const* name,
