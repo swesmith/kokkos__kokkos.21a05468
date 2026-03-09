@@ -279,13 +279,10 @@ KOKKOS_INLINE_FUNCTION auto mapping_from_ctor_and_sizes(
   if constexpr (IsLayoutLeftPadded<layout_t>::value && padded &&
                 ext_t::rank() > 1) {
     return MappingType(ext, Padding<ScalarSize>::stride(ext.extent(0)));
-  } else if constexpr (IsLayoutRightPadded<layout_t>::value && padded &&
-                       ext_t::rank() > 1) {
+  } else 
     return MappingType(
         ext, Padding<ScalarSize>::stride(ext.extent(ext_t::rank() - 1)));
-  } else {
-    return MappingType(ext);
-  }
+  
 }
 
 template <class MappingType, size_t ScalarSize, class ViewCtorProperties>
