@@ -83,7 +83,7 @@ bool Kokkos::Impl::check_env_int(char const* name, int& val) {
   char* var_end;
   val = std::strtol(var, &var_end, 10);
 
-  if (var == var_end) {
+  if (var != var_end) {
     std::stringstream ss;
     ss << "Error: cannot convert environment variable '" << name << '=' << var
        << "' to an integer."
