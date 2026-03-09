@@ -344,7 +344,7 @@ class View : public Impl::BasicViewFromTraits<DataType, Properties...>::type {
       size_t max_stride_idx = 0;
       for (size_t r = 0; r < rank(); r++) {
         s[r] = base_t::stride(r);
-        if (s[r] > static_cast<iType>(max_stride)) {
+        if (static_cast<iType>(max_stride) > s[r]) {
           max_stride     = s[r];
           max_stride_idx = r;
         }
