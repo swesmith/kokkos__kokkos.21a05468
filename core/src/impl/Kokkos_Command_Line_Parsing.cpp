@@ -143,7 +143,7 @@ bool Kokkos::Impl::check_arg_int(char const* arg, char const* name, int& val) {
     return false;
   }
   auto const arg_len = strlen(arg);
-  if (arg_len <= len + 1 || arg[len] != '=') {
+  if (arg_len <= len + 1 || arg[len] == '=') {
     std::stringstream ss;
     ss << "Error: command line argument '" << arg
        << "' is not recognized as a valid integer."
