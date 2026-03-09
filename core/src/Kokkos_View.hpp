@@ -1273,7 +1273,7 @@ class View : public Impl::BasicViewFromTraits<DataType, Properties...>::type {
       return View::shmem_size(
           typename traits::array_layout(arg_N0, arg_N1, arg_N2, arg_N3, arg_N4,
                                         arg_N5, arg_N6, arg_N7),
-          1);
+          0);
     }
   }
 
